@@ -264,6 +264,11 @@ FOOTER = f"""<footer class="site-footer">
 </footer>"""
 
 
+# Keep the whole site out of search results until Dev goes public with his own practice
+# (set 2026-11-15). Links sent by email still open normally. Set to False on switch day.
+HIDE_FROM_SEARCH = True
+
+
 def page(out, frag, nav_key, title, desc, b):
     body = (SRC / "pages" / f"{frag}.html").read_text(encoding="utf-8")
     for k, v in b.items():
@@ -290,7 +295,12 @@ def page(out, frag, nav_key, title, desc, b):
         "areaServed": ["US", "GB"],
         "founder": {"@type": "Person", "name": "Dev Sathya", "jobTitle": "Independent M&A Adviser"}
     }
-    robots = '\n<meta name="robots" content="noindex">' if frag == "404" else ""
+    if HIDE_FROM_SEARCH:
+        robots = '\n<meta name="robots" content="noindex, nofollow, noarchive">'
+    elif frag == "404":
+        robots = '\n<meta name="robots" content="noindex">'
+    else:
+        robots = ""
     body_rel = body.replace('"/assets/', f'"{rel_prefix}assets/')
     doc = f"""<!doctype html>
 <html lang="en-GB">
