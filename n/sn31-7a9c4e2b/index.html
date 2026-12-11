@@ -6,17 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
   <meta name="referrer" content="no-referrer" />
-  <title>Sovrel-N | Private Investor Screening - Founded by Dev Sathya</title>
+  <title>Sovrel-N | Private Screening - Dev Sathya</title>
   <style>
     :root {
-      --bg: #05070C;
+      --bg: #03050A;
       --surface: #0A0F1A;
-      --surface-2: #11192B;
-      --border: #1B2841;
+      --border: rgba(255, 255, 255, 0.10);
       --ink: #F4F7FB;
       --muted: #8B9BB4;
       --cyan: #00E5FF;
-      --indigo: #6366F1;
       --mint: #10F2A3;
     }
 
@@ -26,229 +24,186 @@
       padding: 0;
     }
 
+    html,
     body {
-      min-height: 100vh;
+      height: 100%;
       background:
-        radial-gradient(circle at 18% 0%, rgba(0, 229, 255, 0.09), transparent 40%),
-        radial-gradient(circle at 82% 10%, rgba(99, 102, 241, 0.09), transparent 42%),
+        radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.08), transparent 48%),
         var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.5;
-      padding: 28px 18px 56px;
     }
 
-    .wrap {
-      max-width: 1040px;
+    .stage {
+      min-height: 100vh;
+      max-width: 1180px;
       margin: 0 auto;
+      padding: 14px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     header {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand img {
-      width: 42px;
-      height: 42px;
-      border-radius: 9px;
-      box-shadow: 0 0 22px rgba(0, 229, 255, 0.25);
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
     }
 
-    .brand h1 {
-      font-size: 21px;
-      letter-spacing: 3px;
+    .brand-name {
+      font-size: 15px;
       font-weight: 700;
+      letter-spacing: 2.6px;
     }
 
-    .brand h1 span {
+    .brand-name span {
       color: var(--cyan);
       letter-spacing: 1px;
     }
 
-    .brand p {
-      font-size: 11px;
-      letter-spacing: 1.6px;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin-top: 2px;
+    .brand-sep {
+      color: #334155;
+      margin: 0 2px;
     }
 
-    .pill {
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    a.pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(0, 229, 255, 0.38);
-      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid var(--border);
+      background: rgba(17, 25, 43, 0.72);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    a.pill:hover {
+      border-color: var(--cyan);
+      background: rgba(0, 229, 255, 0.10);
+    }
+
+    a.pill.primary {
+      border-color: rgba(0, 229, 255, 0.45);
       color: var(--cyan);
-      font-family: Consolas, ui-monospace, monospace;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
     }
 
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--mint);
-      box-shadow: 0 0 8px var(--mint);
-    }
-
-    .intro {
-      margin-bottom: 18px;
-    }
-
-    .intro h2 {
-      font-size: 28px;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-      font-weight: 700;
-    }
-
-    .intro p {
-      color: var(--muted);
-      font-size: 15px;
-      max-width: 780px;
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .player-shell {
-      background: #000000;
-      border: 1px solid rgba(0, 229, 255, 0.35);
+      position: relative;
+      width: 100%;
+      max-width: 1140px;
+      background: #000;
+      border: 1px solid rgba(0, 229, 255, 0.28);
       border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(0, 229, 255, 0.08);
-      margin-bottom: 20px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78), 0 0 44px rgba(0, 229, 255, 0.08);
     }
 
     video {
       width: 100%;
+      max-height: 79vh;
       display: block;
       aspect-ratio: 16 / 9;
       background: #000;
     }
 
-    .proof-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    .proof {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 2px solid var(--cyan);
-      border-radius: 11px;
-      padding: 13px 15px;
-    }
-
-    .proof.mint {
-      border-top-color: var(--mint);
-    }
-
-    .proof-lbl {
-      font-family: Consolas, ui-monospace, monospace;
-      font-size: 10.5px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .proof-val {
-      font-size: 19px;
-      font-weight: 700;
-      margin-top: 3px;
-    }
-
-    .proof-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .cta-bar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 20px;
+    .play-overlay {
+      position: absolute;
+      inset: 0;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 24px;
+      justify-content: flex-end;
+      padding-bottom: 13.5%;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      color: var(--ink);
+      transition: opacity 0.2s ease;
     }
 
-    .cta-text strong {
-      font-size: 15px;
-      display: block;
-      margin-bottom: 3px;
+    .play-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
     }
 
-    .cta-text span {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .cta-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    a.btn {
+    .play-cta {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 9px;
-      text-decoration: none;
-      font-size: 13.5px;
+      gap: 12px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: rgba(5, 7, 12, 0.86);
+      border: 1.8px solid var(--cyan);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65), 0 0 28px rgba(0, 229, 255, 0.36);
+      font-family: Consolas, ui-monospace, monospace;
+      font-size: 13px;
       font-weight: 700;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
       color: var(--ink);
-      transition: border-color 0.15s ease, filter 0.15s ease;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
     }
 
-    a.btn:hover {
-      border-color: var(--cyan);
+    .play-overlay:hover .play-cta {
+      transform: scale(1.04);
+      background: rgba(0, 229, 255, 0.16);
+      box-shadow: 0 12px 38px rgba(0, 0, 0, 0.72), 0 0 42px rgba(0, 229, 255, 0.58);
     }
 
-    a.btn.primary {
-      background: linear-gradient(135deg, #00E5FF 0%, #38BDF8 58%, #6366F1 100%);
-      color: #05070C;
-      border-color: transparent;
-    }
-
-    a.btn.primary:hover {
-      filter: brightness(1.08);
+    .play-tri {
+      width: 0;
+      height: 0;
+      border-top: 8px solid transparent;
+      border-bottom: 8px solid transparent;
+      border-left: 14px solid var(--cyan);
     }
 
     footer {
-      border-top: 1px solid var(--border);
-      padding-top: 16px;
-      font-size: 12px;
-      color: var(--muted);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+      padding-top: 2px;
     }
 
     footer a {
@@ -259,85 +214,49 @@
 </head>
 
 <body>
-  <div class="wrap">
+  <div class="stage">
     <header>
       <div class="brand">
         <img src="logo-mark.svg" alt="Sovrel-N" />
-        <div>
-          <h1>SOVREL<span>-N</span></h1>
-          <p>Founded &amp; Architected by Dev Sathya</p>
-        </div>
+        <span class="brand-name">SOVREL<span>-N</span></span>
+        <span class="brand-sep">|</span>
+        <span class="brand-sub">Private Screening</span>
       </div>
-      <span class="pill"><span class="dot"></span>PRIVATE INVESTOR SCREENING · UNLISTED</span>
+      <div class="actions">
+        <a class="pill primary" href="Sovrel-N-One-Pager.pdf" target="_blank" rel="noopener">1-Page Summary (PDF)</a>
+        <a class="pill" href="mailto:dev@devsathya.com?subject=Sovrel-N%20Seed%20Data%20Room">Email Dev</a>
+      </div>
     </header>
 
-    <section class="intro">
-      <h2>1.4 Billion People. One Leapfrog Moment. An Army of Companies of Minds.</h2>
-      <p><strong>Proposition 1 (Mission &amp; Leapfrog Opportunity):</strong> India is 1.4 billion people building the
-        fastest-growing major economy on Earth - yet hitting a wall no human workforce can climb. 63M+ small businesses
-        starved of INR 30L Cr in credit (with INR 7.3-10.7L Cr trapped in delayed payments); 80%+ rural specialist
-        doctor posts locked and empty; INR 1.5L Cr of India's harvest rotting before market; and 5.5 Cr+ court cases
-        frozen alongside strict DPDP/RBI mandates. India can never hire its way out - creating the greatest opportunity
-        on Earth today: skip the legacy middleman economy completely with governed sovereign Agentic AI.<br><br>
-        <strong>Proposition 2 (Engine &amp; Customer Flywheel):</strong> One solo architect commanding a Company of
-        Minds can already ship full production-grade sovereign platforms end-to-end. Sovrel-N is the zero-dependency
-        HoldCo OS (25 chartered AI minds, 6 rings, 12 immutable fences) spawning an army of autonomous enterprises (1
-        -&gt; N) - with Aethr automating buyer acquisition and fellow human entrepreneurs selling each enterprise for
-        direct revenue share.
-      </p>
-    </section>
-
-    <section class="player-shell">
-      <video controls playsinline preload="metadata" poster="poster.jpg">
-        <source src="sovrel-n-5.2-pitch.mp4" type="video/mp4" />
-        <track label="English" kind="subtitles" srclang="en" src="captions.vtt" />
-        Your browser does not support HTML5 video.
-      </video>
-    </section>
-
-    <section class="proof-grid">
-      <div class="proof mint">
-        <div class="proof-lbl">Built &amp; Running Live</div>
-        <div class="proof-val">4/4 Units @ 99.9%</div>
-        <div class="proof-sub">Zero external runtime deps · air-gap ready</div>
+    <main>
+      <div class="player-shell">
+        <video id="film" controls playsinline preload="metadata" poster="poster.jpg">
+          <source src="sovrel-n-5.3-pitch.mp4" type="video/mp4" />
+          <track label="English" kind="subtitles" srclang="en" src="captions.vtt" />
+          Your browser does not support HTML5 video.
+        </video>
+        <button id="playBtn" class="play-overlay" type="button" aria-label="Play Sovrel-N Film">
+          <span class="play-cta"><span class="play-tri"></span>Watch Film · 4:51</span>
+        </button>
       </div>
-      <div class="proof">
-        <div class="proof-lbl">Verified Domain Engine</div>
-        <div class="proof-val">99.1% / 5,029 Qs</div>
-        <div class="proof-sub">437/439 traps held · &lt;32 ms retrieval</div>
-      </div>
-      <div class="proof">
-        <div class="proof-lbl">Seed Round (iSAFE-CCPS)</div>
-        <div class="proof-val">INR 4.50 Cr (~$486K)</div>
-        <div class="proof-sub">INR 22.50 Cr (~$2.43M) pre-money cap</div>
-      </div>
-      <div class="proof mint">
-        <div class="proof-lbl">Modeled Trajectory</div>
-        <div class="proof-val">M13 EBITDA+</div>
-        <div class="proof-sub">INR 18.82 Cr Y3 Exit ARR · 71.4% EBITDA</div>
-      </div>
-    </section>
-
-    <section class="cta-bar">
-      <div class="cta-text">
-        <strong>Standalone HoldCo: Sovrel-N Private Limited (incorporating on lead commitment)</strong>
-        <span>Full 6-tab financial model, 8-page business plan, 14-slide deck, legal drafts, and live Cockpit access
-          available by email reply.</span>
-      </div>
-      <div class="cta-btns">
-        <a class="btn primary" href="Sovrel-N-One-Pager.pdf" target="_blank" rel="noopener">Download 1-Page Executive
-          Summary (PDF)</a>
-        <a class="btn" href="mailto:dev@devsathya.com?subject=Sovrel-N%20Seed%20Data%20Room%20Request">Request Full Data
-          Room by Email</a>
-      </div>
-    </section>
+    </main>
 
     <footer>
-      <span>Dev Sathya · <a href="mailto:dev@devsathya.com">dev@devsathya.com</a> · <a
-          href="https://www.devsathya.com">www.devsathya.com</a></span>
+      <span>Dev Sathya · <a href="mailto:dev@devsathya.com">dev@devsathya.com</a> · <a href="https://www.devsathya.com">www.devsathya.com</a></span>
       <span>India (remote) | US mailing address: 1178 Broadway, 3rd Floor #3433, New York, NY 10001, USA</span>
     </footer>
   </div>
+
+  <script>
+    const v = document.getElementById("film");
+    const b = document.getElementById("playBtn");
+    b.addEventListener("click", () => {
+      b.classList.add("hidden");
+      v.play();
+    });
+    v.addEventListener("play", () => b.classList.add("hidden"));
+    v.addEventListener("ended", () => b.classList.remove("hidden"));
+  </script>
 </body>
 
 </html>
