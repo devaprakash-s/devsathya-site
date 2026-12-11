@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -18,7 +19,13 @@
       --indigo: #6366F1;
       --mint: #10F2A3;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       min-height: 100vh;
       background:
@@ -30,7 +37,12 @@
       line-height: 1.5;
       padding: 28px 18px 56px;
     }
-    .wrap { max-width: 1040px; margin: 0 auto; }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
     header {
       display: flex;
       flex-wrap: wrap;
@@ -41,11 +53,39 @@
       border-bottom: 1px solid var(--border);
       margin-bottom: 24px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand img { width: 42px; height: 42px; border-radius: 9px; box-shadow: 0 0 22px rgba(0, 229, 255, 0.25); }
-    .brand h1 { font-size: 21px; letter-spacing: 3px; font-weight: 700; }
-    .brand h1 span { color: var(--cyan); letter-spacing: 1px; }
-    .brand p { font-size: 11px; letter-spacing: 1.6px; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 9px;
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.25);
+    }
+
+    .brand h1 {
+      font-size: 21px;
+      letter-spacing: 3px;
+      font-weight: 700;
+    }
+
+    .brand h1 span {
+      color: var(--cyan);
+      letter-spacing: 1px;
+    }
+
+    .brand p {
+      font-size: 11px;
+      letter-spacing: 1.6px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
     .pill {
       display: inline-flex;
       align-items: center;
@@ -60,10 +100,32 @@
       font-weight: 700;
       letter-spacing: 1px;
     }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 8px var(--mint); }
-    .intro { margin-bottom: 18px; }
-    .intro h2 { font-size: 28px; letter-spacing: -0.02em; margin-bottom: 6px; font-weight: 700; }
-    .intro p { color: var(--muted); font-size: 15px; max-width: 780px; }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 8px var(--mint);
+    }
+
+    .intro {
+      margin-bottom: 18px;
+    }
+
+    .intro h2 {
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .intro p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 780px;
+    }
+
     .player-shell {
       background: #000000;
       border: 1px solid rgba(0, 229, 255, 0.35);
@@ -72,13 +134,21 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(0, 229, 255, 0.08);
       margin-bottom: 20px;
     }
-    video { width: 100%; display: block; aspect-ratio: 16 / 9; background: #000; }
+
+    video {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
     .proof-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
       margin-bottom: 22px;
     }
+
     .proof {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -86,10 +156,31 @@
       border-radius: 11px;
       padding: 13px 15px;
     }
-    .proof.mint { border-top-color: var(--mint); }
-    .proof-lbl { font-family: Consolas, ui-monospace, monospace; font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
-    .proof-val { font-size: 19px; font-weight: 700; margin-top: 3px; }
-    .proof-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .proof.mint {
+      border-top-color: var(--mint);
+    }
+
+    .proof-lbl {
+      font-family: Consolas, ui-monospace, monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .proof-val {
+      font-size: 19px;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .proof-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
     .cta-bar {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -102,9 +193,24 @@
       gap: 14px;
       margin-bottom: 24px;
     }
-    .cta-text strong { font-size: 15px; display: block; margin-bottom: 3px; }
-    .cta-text span { font-size: 13px; color: var(--muted); }
-    .cta-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .cta-text strong {
+      font-size: 15px;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .cta-text span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .cta-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
     a.btn {
       display: inline-flex;
       align-items: center;
@@ -119,13 +225,21 @@
       color: var(--ink);
       transition: border-color 0.15s ease, filter 0.15s ease;
     }
-    a.btn:hover { border-color: var(--cyan); }
+
+    a.btn:hover {
+      border-color: var(--cyan);
+    }
+
     a.btn.primary {
       background: linear-gradient(135deg, #00E5FF 0%, #38BDF8 58%, #6366F1 100%);
       color: #05070C;
       border-color: transparent;
     }
-    a.btn.primary:hover { filter: brightness(1.08); }
+
+    a.btn.primary:hover {
+      filter: brightness(1.08);
+    }
+
     footer {
       border-top: 1px solid var(--border);
       padding-top: 16px;
@@ -136,9 +250,14 @@
       justify-content: space-between;
       gap: 10px;
     }
-    footer a { color: var(--cyan); text-decoration: none; }
+
+    footer a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
   </style>
 </head>
+
 <body>
   <div class="wrap">
     <header>
@@ -154,13 +273,21 @@
 
     <section class="intro">
       <h2>Solving India's Structural Challenges With an Army of Companies of Minds</h2>
-      <p><strong>Proposition 1 (Mission):</strong> India's 63M+ MSMEs face an INR 30L Cr credit gap and INR 7.3-10.7L Cr in delayed payments; 80%+ rural specialist doctor roles sit vacant; small firms lose INR 1.5L Cr annually in post-harvest food waste and 16.9% logistics drag; 5.5 Cr court cases sit pending alongside strict DPDP/RBI rules. Only governed sovereign Agentic AI can solve these bottlenecks at population scale.<br><br>
-      <strong>Proposition 2 (Engine &amp; Customer Flywheel):</strong> One solo architect commanding a Company of Minds can already ship full production-grade sovereign platforms end-to-end. Sovrel-N is the zero-dependency HoldCo OS (25 chartered AI minds, 6 rings, 12 immutable fences) spawning an army of autonomous enterprises (1 -&gt; N) - with Aethr automating buyer acquisition and fellow human entrepreneurs selling each enterprise for direct revenue share.</p>
+      <p><strong>Proposition 1 (Mission):</strong> India's 63M+ MSMEs face an INR 30L Cr credit gap and INR 7.3-10.7L Cr
+        in delayed payments; 80%+ rural specialist doctor roles sit vacant; small firms lose INR 1.5L Cr annually in
+        post-harvest food waste and 16.9% logistics drag; 5.5 Cr court cases sit pending alongside strict DPDP/RBI
+        rules. Only governed sovereign Agentic AI can solve these bottlenecks at population scale.<br><br>
+        <strong>Proposition 2 (Engine &amp; Customer Flywheel):</strong> One solo architect commanding a Company of
+        Minds can already ship full production-grade sovereign platforms end-to-end. Sovrel-N is the zero-dependency
+        HoldCo OS (25 chartered AI minds, 6 rings, 12 immutable fences) spawning an army of autonomous enterprises (1
+        -&gt; N) - with Aethr automating buyer acquisition and fellow human entrepreneurs selling each enterprise for
+        direct revenue share.
+      </p>
     </section>
 
     <section class="player-shell">
       <video controls playsinline preload="metadata" poster="poster.jpg">
-        <source src="sovrel-n-4.0-pitch.mp4" type="video/mp4" />
+        <source src="sovrel-n-4.1-pitch.mp4" type="video/mp4" />
         <track label="English" kind="subtitles" srclang="en" src="captions.vtt" />
         Your browser does not support HTML5 video.
       </video>
@@ -192,18 +319,23 @@
     <section class="cta-bar">
       <div class="cta-text">
         <strong>Standalone HoldCo: Sovrel-N Private Limited (incorporating on lead commitment)</strong>
-        <span>Full 6-tab financial model, 8-page business plan, 14-slide deck, legal drafts, and live Cockpit access available by email reply.</span>
+        <span>Full 6-tab financial model, 8-page business plan, 14-slide deck, legal drafts, and live Cockpit access
+          available by email reply.</span>
       </div>
       <div class="cta-btns">
-        <a class="btn primary" href="Sovrel-N-One-Pager.pdf" target="_blank" rel="noopener">Download 1-Page Executive Summary (PDF)</a>
-        <a class="btn" href="mailto:dev@devsathya.com?subject=Sovrel-N%20Seed%20Data%20Room%20Request">Request Full Data Room by Email</a>
+        <a class="btn primary" href="Sovrel-N-One-Pager.pdf" target="_blank" rel="noopener">Download 1-Page Executive
+          Summary (PDF)</a>
+        <a class="btn" href="mailto:dev@devsathya.com?subject=Sovrel-N%20Seed%20Data%20Room%20Request">Request Full Data
+          Room by Email</a>
       </div>
     </section>
 
     <footer>
-      <span>Dev Sathya · <a href="mailto:dev@devsathya.com">dev@devsathya.com</a> · <a href="https://www.devsathya.com">www.devsathya.com</a></span>
+      <span>Dev Sathya · <a href="mailto:dev@devsathya.com">dev@devsathya.com</a> · <a
+          href="https://www.devsathya.com">www.devsathya.com</a></span>
       <span>India (remote) | US mailing address: 1178 Broadway, 3rd Floor #3433, New York, NY 10001, USA</span>
     </footer>
   </div>
 </body>
+
 </html>
