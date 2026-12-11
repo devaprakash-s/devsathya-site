@@ -230,13 +230,13 @@
 
     <main>
       <div class="player-shell">
-        <video id="film" controls playsinline preload="metadata" poster="poster.jpg">
-          <source src="sovrel-n-5.4-pitch.mp4" type="video/mp4" />
+        <video id="film" controls playsinline preload="auto" poster="poster.jpg">
+          <source src="sovrel-n-6.2-pitch.mp4" type="video/mp4" />
           <track label="English" kind="subtitles" srclang="en" src="captions.vtt" />
           Your browser does not support HTML5 video.
         </video>
-        <button id="playBtn" class="play-overlay" type="button" aria-label="Play Sovrel-N Film">
-          <span class="play-cta"><span class="play-tri"></span>Watch Film · 4:51</span>
+        <button id="playBtn" class="play-overlay" type="button" autofocus aria-label="Play Sovrel-N Film">
+          <span class="play-cta"><span class="play-tri"></span>Watch Film · 7:12</span>
         </button>
       </div>
     </main>
@@ -250,12 +250,23 @@
   <script>
     const v = document.getElementById("film");
     const b = document.getElementById("playBtn");
-    b.addEventListener("click", () => {
+    const startFilm = () => {
       b.classList.add("hidden");
-      v.play();
-    });
+      v.muted = false;
+      const p = v.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => b.classList.remove("hidden"));
+      }
+    };
+    b.addEventListener("click", startFilm);
     v.addEventListener("play", () => b.classList.add("hidden"));
     v.addEventListener("ended", () => b.classList.remove("hidden"));
+    window.addEventListener("DOMContentLoaded", () => {
+      const p = v.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => b.classList.add("hidden")).catch(() => b.classList.remove("hidden"));
+      }
+    });
   </script>
 </body>
 
