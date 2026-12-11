@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Sovrel-N | Private Investor Screening - Founded by Dev Sathya</title>
+  <style>
+    :root {
+      --bg: #05070C;
+      --surface: #0A0F1A;
+      --surface-2: #11192B;
+      --border: #1B2841;
+      --ink: #F4F7FB;
+      --muted: #8B9BB4;
+      --cyan: #00E5FF;
+      --indigo: #6366F1;
+      --mint: #10F2A3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(0, 229, 255, 0.09), transparent 40%),
+        radial-gradient(circle at 82% 10%, rgba(99, 102, 241, 0.09), transparent 42%),
+        var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      padding: 28px 18px 56px;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 42px; height: 42px; border-radius: 9px; box-shadow: 0 0 22px rgba(0, 229, 255, 0.25); }
+    .brand h1 { font-size: 21px; letter-spacing: 3px; font-weight: 700; }
+    .brand h1 span { color: var(--cyan); letter-spacing: 1px; }
+    .brand p { font-size: 11px; letter-spacing: 1.6px; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 229, 255, 0.38);
+      background: rgba(0, 229, 255, 0.08);
+      color: var(--cyan);
+      font-family: Consolas, ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 8px var(--mint); }
+    .intro { margin-bottom: 18px; }
+    .intro h2 { font-size: 28px; letter-spacing: -0.02em; margin-bottom: 6px; font-weight: 700; }
+    .intro p { color: var(--muted); font-size: 15px; max-width: 780px; }
+    .player-shell {
+      background: #000000;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(0, 229, 255, 0.08);
+      margin-bottom: 20px;
+    }
+    video { width: 100%; display: block; aspect-ratio: 16 / 9; background: #000; }
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .proof {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--cyan);
+      border-radius: 11px;
+      padding: 13px 15px;
+    }
+    .proof.mint { border-top-color: var(--mint); }
+    .proof-lbl { font-family: Consolas, ui-monospace, monospace; font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .proof-val { font-size: 19px; font-weight: 700; margin-top: 3px; }
+    .proof-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .cta-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .cta-text strong { font-size: 15px; display: block; margin-bottom: 3px; }
+    .cta-text span { font-size: 13px; color: var(--muted); }
+    .cta-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    a.btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      transition: border-color 0.15s ease, filter 0.15s ease;
+    }
+    a.btn:hover { border-color: var(--cyan); }
+    a.btn.primary {
+      background: linear-gradient(135deg, #00E5FF 0%, #38BDF8 58%, #6366F1 100%);
+      color: #05070C;
+      border-color: transparent;
+    }
+    a.btn.primary:hover { filter: brightness(1.08); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="logo-mark.svg" alt="Sovrel-N" />
+        <div>
+          <h1>SOVREL<span>-N</span></h1>
+          <p>Founded &amp; Architected by Dev Sathya</p>
+        </div>
+      </div>
+      <span class="pill"><span class="dot"></span>PRIVATE INVESTOR SCREENING · UNLISTED</span>
+    </header>
+
+    <section class="intro">
+      <h2>The Operating System of Minds (4m 06s)</h2>
+      <p>Made in India, for India first, then the world. One solo technical architect commanding 25 chartered AI minds across 6 rings under 12 immutable cryptographic fences to spawn sovereign, self-correcting companies (1 -&gt; N).</p>
+    </section>
+
+    <section class="player-shell">
+      <video controls playsinline preload="metadata" poster="poster.jpg">
+        <source src="sovrel-n-3.1-pitch.mp4" type="video/mp4" />
+        <track label="English" kind="subtitles" srclang="en" src="captions.vtt" />
+        Your browser does not support HTML5 video.
+      </video>
+    </section>
+
+    <section class="proof-grid">
+      <div class="proof mint">
+        <div class="proof-lbl">Built &amp; Running Live</div>
+        <div class="proof-val">4/4 Units @ 99.9%</div>
+        <div class="proof-sub">Zero external runtime deps · air-gap ready</div>
+      </div>
+      <div class="proof">
+        <div class="proof-lbl">Verified Domain Engine</div>
+        <div class="proof-val">99.1% / 5,029 Qs</div>
+        <div class="proof-sub">437/439 traps held · &lt;32 ms retrieval</div>
+      </div>
+      <div class="proof">
+        <div class="proof-lbl">Seed Round (iSAFE-CCPS)</div>
+        <div class="proof-val">INR 4.50 Cr (~$486K)</div>
+        <div class="proof-sub">INR 22.50 Cr (~$2.43M) pre-money cap</div>
+      </div>
+      <div class="proof mint">
+        <div class="proof-lbl">Modeled Trajectory</div>
+        <div class="proof-val">M13 EBITDA+</div>
+        <div class="proof-sub">INR 18.82 Cr Y3 Exit ARR · 71.4% EBITDA</div>
+      </div>
+    </section>
+
+    <section class="cta-bar">
+      <div class="cta-text">
+        <strong>Standalone HoldCo: Sovrel-N Private Limited (incorporating on lead commitment)</strong>
+        <span>Full 6-tab financial model, 8-page business plan, 14-slide deck, legal drafts, and live Cockpit access available by email reply.</span>
+      </div>
+      <div class="cta-btns">
+        <a class="btn primary" href="Sovrel-N-One-Pager.pdf" target="_blank" rel="noopener">Download 1-Page Executive Summary (PDF)</a>
+        <a class="btn" href="mailto:dev@devsathya.com?subject=Sovrel-N%20Seed%20Data%20Room%20Request">Request Full Data Room by Email</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>Dev Sathya · <a href="mailto:dev@devsathya.com">dev@devsathya.com</a> · <a href="https://www.devsathya.com">www.devsathya.com</a></span>
+      <span>India (remote) | US mailing address: 1178 Broadway, 3rd Floor #3433, New York, NY 10001, USA</span>
+    </footer>
+  </div>
+</body>
+</html>
